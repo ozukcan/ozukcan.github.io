@@ -92,7 +92,7 @@ async function basla() {
   if (dokunmatik) return hata(tr('Demo telefonda ve tablette oynanmıyor. Klavyesi ve faresi olan bir bilgisayardan aç.', "The demo doesn't run on phones or tablets. Open it on a computer with a keyboard and mouse."));
   if (!document.createElement('canvas').getContext('webgl2')) return hata(tr('Tarayıcın WebGL 2 desteklemiyor. Chrome, Edge ya da Firefox\'un güncel sürümünü dene; donanım hızlandırması açık olmalı.', 'Your browser has no WebGL 2. Try a current version of Chrome, Edge or Firefox with hardware acceleration on.'));
   durum(tr('Oyun indiriliyor. İlk açılış biraz sürer.', 'Downloading the game. The first start takes a little while.'));
-  const VERI = 'oyun/b6f5467bf0162cbb8efa66c0b762d217.data.unityweb', KOD = 'oyun/8ec7739f51ae286d97eff88c8bebfa2a.wasm.unityweb', olcu = {}, ilerle = u => (n, t) => { olcu[u] = [n, t]; const a = olcu[VERI], b = olcu[KOD]; if (a && b && a[1] && b[1]) cubuk(.9 * (a[0] + b[0]) / (a[1] + b[1])); };
+  const VERI = 'oyun/4276c118bd81a2b3ecc0c9b09c8a834e.data.unityweb', KOD = 'oyun/dfe2e4356dd90447c44b862ac3d79fe9.wasm.unityweb', olcu = {}, ilerle = u => (n, t) => { olcu[u] = [n, t]; const a = olcu[VERI], b = olcu[KOD]; if (a && b && a[1] && b[1]) cubuk(.9 * (a[0] + b[0]) / (a[1] + b[1])); };
   const yukleyici = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'oyun/96a223c26fb39b3a6670bc7db1b39d1a.loader.js'; s.onload = ok; s.onerror = () => no(new Yok(s.src)); document.body.appendChild(s); });
   let veri, kod;
   try { [veri, kod] = await Promise.all([getir(VERI, ilerle(VERI)), getir(KOD, ilerle(KOD)), yukleyici]); }
