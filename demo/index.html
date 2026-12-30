@@ -35,21 +35,58 @@ function hata(t) { el('bekle').hidden = false; el('cubuk').hidden = true; tam.hi
 // Oyun güncellenince tarayıcının sakladığı eski sayfa artık olmayan dosyaları ister: sayfa bir kez tazelenir.
 async function tazele(t) { let ilk = false; try { ilk = !sessionStorage.getItem('tazelendi'); sessionStorage.setItem('tazelendi', '1'); } catch (e) { } if (!ilk) return hata(t); try { await fetch(location.href, { cache: 'reload' }); } catch (e) { } location.reload(); }
 
-function basla() {
+// Büyük dosyalar tek seferde inerken bağlantı kopabiliyor: 8 MB'lık parçalarla iner, kopan ya da takılan parça yeniden denenir.
+const PARCA = 8 << 20, AYNI_ANDA = 3, DENEME = 7, DEPO = 'oyun-dosyalari', bekle = ms => new Promise(r => setTimeout(r, ms));
+let calisan = 0; const sira = [];
+async function yer(is) { if (calisan >= AYNI_ANDA) await new Promise(r => sira.push(r)); else calisan++; try { return await is(); } finally { const n = sira.shift(); if (n) n(); else calisan--; } }
+class Yok extends Error { }
+
+/// Tek istek. 12 saniye hiç veri gelmezse keser.
+async function istek(url, bas, say) {
+  const k = new AbortController(); let saat; const kur = () => { clearTimeout(saat); saat = setTimeout(() => k.abort(), 12000); }; kur();
+  try {
+    const r = await fetch(url, { cache: 'no-store', signal: k.signal, headers: { Range: 'bytes=' + bas + '-' + (bas + PARCA - 1) } });
+    if (r.status === 404) throw new Yok(url); if (r.status !== 206 && r.status !== 200) throw new Error('HTTP ' + r.status);
+    const parcali = r.status === 206, m = parcali && /(\d+)-(\d+)\/(\d+)/.exec(r.headers.get('Content-Range') || ''); if (parcali && (!m || +m[1] !== bas)) throw new Error('Content-Range');
+    const toplam = parcali ? +m[3] : r.headers.get('Content-Encoding') ? 0 : +r.headers.get('Content-Length') || 0, beklenen = parcali ? Math.min(PARCA, toplam - bas) : toplam;
+    say(0, toplam); const o = r.body.getReader(), l = []; let n = 0;
+    for (; ;) { const { done, value } = await o.read(); if (done) break; kur(); l.push(value); n += value.length; say(n, toplam); }
+    if (beklenen && n !== beklenen) throw new Error('eksik: ' + n + '/' + beklenen); return { parcali, toplam: toplam || n, blob: new Blob(l) };
+  } finally { clearTimeout(saat); }
+}
+async function dene(url, bas, say) { for (let i = 1; ; i++) try { return await yer(() => istek(url, bas, say)); } catch (e) { say(0, 0); if (e instanceof Yok || i >= DENEME) throw e; console.warn('Yeniden deneniyor (' + i + '): ' + e.message); await bekle(Math.min(8000, 400 * 2 ** (i - 1))); } }
+
+/// Dosyayı tarayıcının deposundan ya da parça parça siteden getirir.
+async function getir(url, ilerle) {
+  try { const c = await caches.open(DEPO), r = await c.match(url); if (r) { const b = await r.blob(); if (b.size && b.size === +r.headers.get('X-Boyut')) { ilerle(b.size, b.size); return b; } await c.delete(url); } } catch (e) { }
+  const inen = []; let toplam = 0; const say = i => (n, t) => { inen[i] = n; toplam = t || toplam; ilerle(inen.reduce((a, b) => a + (b || 0), 0), toplam); };
+  const ilk = await dene(url, 0, say(0)), l = [ilk.blob];
+  if (ilk.parcali) { const is = []; for (let i = 1; i * PARCA < ilk.toplam; i++) is.push(dene(url, i * PARCA, say(i)).then(r => { if (!r.parcali || r.toplam !== ilk.toplam) throw new Error('dosya değişti'); l[i] = r.blob; })); await Promise.all(is); }
+  const b = new Blob(l, { type: 'application/octet-stream' }); if (b.size !== ilk.toplam) throw new Error('boyut'); return b;
+}
+/// Sonraki girişte yeniden inmesin diye saklar, eski sürümün dosyalarını siler. Olmazsa oyun yine çalışır.
+async function sakla(dosyalar) { try { const c = await caches.open(DEPO), adres = Object.keys(dosyalar).map(u => new URL(u, location.href).href); for (const k of await c.keys()) if (!adres.includes(k.url)) await c.delete(k); for (const u in dosyalar) if (!await c.match(u)) await c.put(u, new Response(dosyalar[u], { headers: { 'X-Boyut': dosyalar[u].size } })); } catch (e) { console.warn('Oyun dosyaları saklanamadı: ' + e.message); } }
+
+function cubuk(p) { const y = Math.max(cubuk.y || 0, Math.min(100, Math.round(p * 100))); cubuk.y = y; el('dolu').style.width = y + '%'; el('cubuk').setAttribute('aria-valuenow', y); }
+
+async function basla() {
   if (dokunmatik) return hata(tr('Demo telefonda ve tablette oynanmıyor. Klavyesi ve faresi olan bir bilgisayardan aç.', "The demo doesn't run on phones or tablets. Open it on a computer with a keyboard and mouse."));
   if (!document.createElement('canvas').getContext('webgl2')) return hata(tr('Tarayıcın WebGL 2 desteklemiyor. Chrome, Edge ya da Firefox\'un güncel sürümünü dene; donanım hızlandırması açık olmalı.', 'Your browser has no WebGL 2. Try a current version of Chrome, Edge or Firefox with hardware acceleration on.'));
   durum(tr('Oyun indiriliyor. İlk açılış biraz sürer.', 'Downloading the game. The first start takes a little while.'));
-  const s = document.createElement('script'); s.src = 'oyun/96a223c26fb39b3a6670bc7db1b39d1a.loader.js';
-  s.onerror = () => tazele(tr('Oyun indirilemedi. Bağlantını kontrol edip sayfayı yenile.', "Couldn't download the game. Check your connection and reload the page."));
-  s.onload = () => createUnityInstance(tuval, {
-    dataUrl: 'oyun/b6f5467bf0162cbb8efa66c0b762d217.data.unityweb', frameworkUrl: 'oyun/39474669664ae84657822a7bd3de159a.framework.js.unityweb', codeUrl: 'oyun/8ec7739f51ae286d97eff88c8bebfa2a.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', autoSyncPersistentDataPath: true, companyName: 'Sparkus', productName: '3D Yazici Dukkani Demo', productVersion: '0.8',
+  const VERI = 'oyun/b6f5467bf0162cbb8efa66c0b762d217.data.unityweb', KOD = 'oyun/8ec7739f51ae286d97eff88c8bebfa2a.wasm.unityweb', olcu = {}, ilerle = u => (n, t) => { olcu[u] = [n, t]; const a = olcu[VERI], b = olcu[KOD]; if (a && b && a[1] && b[1]) cubuk(.9 * (a[0] + b[0]) / (a[1] + b[1])); };
+  const yukleyici = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'oyun/96a223c26fb39b3a6670bc7db1b39d1a.loader.js'; s.onload = ok; s.onerror = () => no(new Yok(s.src)); document.body.appendChild(s); });
+  let veri, kod;
+  try { [veri, kod] = await Promise.all([getir(VERI, ilerle(VERI)), getir(KOD, ilerle(KOD)), yukleyici]); }
+  catch (e) { console.error(e); const t = tr('Oyun indirilemedi. Bağlantını kontrol edip sayfayı yenile.', "Couldn't download the game. Check your connection and reload the page."); return e instanceof Yok ? tazele(t) : hata(t); }
+  const veriUrl = URL.createObjectURL(veri), kodUrl = URL.createObjectURL(kod);
+  createUnityInstance(tuval, {
+    dataUrl: veriUrl, frameworkUrl: 'oyun/39474669664ae84657822a7bd3de159a.framework.js.unityweb', codeUrl: kodUrl, streamingAssetsUrl: 'StreamingAssets', autoSyncPersistentDataPath: true, companyName: 'Sparkus', productName: '3D Yazici Dukkani Demo', productVersion: '0.8',
     // çok büyük ekranlarda çizim en çok yaklaşık 2,5 milyon noktayla yapılır
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, Math.sqrt(2.5e6 / (innerWidth * innerHeight))),
     showBanner: (m, t) => { (t === 'error' ? console.error : console.warn)(m); if (t === 'error') hata(tr('Oyun durdu. Sayfayı yenile; son kaydın duruyor.', 'The game stopped. Reload the page; your last save is still there.')); }
   }, p => {
-    const y = Math.round(p * 100); el('dolu').style.width = y + '%'; el('cubuk').setAttribute('aria-valuenow', y); if (p >= .9) durum(tr('Garaj hazırlanıyor.', 'Getting the garage ready.'));
-  }).then(o => { window.oyun = o; el('bekle').hidden = true; tam.hidden = false; tuval.focus(); try { sessionStorage.removeItem('tazelendi'); } catch (e) { } }).catch(e => { console.error(e); tazele(tr('Oyun açılamadı. Sayfayı yenile ya da başka bir tarayıcı dene.', "The game couldn't start. Reload the page or try another browser.")); });
-  document.body.appendChild(s);
+    cubuk(.9 + .1 * p); durum(tr('Garaj hazırlanıyor.', 'Getting the garage ready.'));
+  }).then(o => { window.oyun = o; el('bekle').hidden = true; tam.hidden = false; tuval.focus(); try { sessionStorage.removeItem('tazelendi'); } catch (e) { } URL.revokeObjectURL(veriUrl); URL.revokeObjectURL(kodUrl); sakla({ [VERI]: veri, [KOD]: kod }); }).catch(async e => { console.error(e); try { await caches.delete(DEPO); } catch (x) { } tazele(tr('Oyun açılamadı. Sayfayı yenile ya da başka bir tarayıcı dene.', "The game couldn't start. Reload the page or try another browser.")); });
 }
 basla();
 </script>
