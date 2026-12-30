@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkus</title>
+<meta name="description" content="Garajda tek bir 3D yazıcıyla başlayan dükkân oyunu. Demo tarayıcıda oynanır. / A shop game that starts with one 3D printer in a garage. Play the demo in your browser.">
+<link rel="icon" href="gorsel/simge.png">
+<style>
+@font-face { font-family: Inter; src: url(yazi/Inter-SemiBold.ttf); font-weight: 600; font-display: swap; }
+:root { --lacivert: #12305e; --mavi: #1f4f9e; --turuncu: #c94a00; --kagit: #f4f1ea; --yazi: #1b2430; --soluk: #59636f; --cizgi: #d9d3c6; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--kagit); color: var(--yazi); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
+h1, h2, h3, .dugme, .marka, .diller button, kbd { font-family: Inter, system-ui, sans-serif; font-weight: 600; }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+a { color: var(--mavi); }
+:focus-visible { outline: 3px solid #ffb27a; outline-offset: 2px; }
+
+/* Giriş: oyunun ana menüsü gibi solda lacivert pano, sağda garaj */
+.giris { display: grid; grid-template-columns: minmax(340px, 30%) 1fr; min-height: min(88vh, 860px); background: var(--lacivert); }
+.pano { display: flex; flex-direction: column; padding: 32px 40px 28px; color: #fff; }
+.ust { display: flex; justify-content: space-between; align-items: center; }
+.marka { font-size: 18px; }
+.diller { display: flex; gap: 4px; }
+.diller button { background: none; border: 0; color: #b8c7e0; padding: 8px 10px; font-size: 15px; border-radius: 6px; cursor: pointer; }
+.diller button[aria-pressed=true] { background: var(--mavi); color: #fff; }
+.orta { margin: auto 0; padding: 40px 0; }
+h1 { font-size: clamp(38px, 4.2vw, 60px); letter-spacing: -.01em; }
+.orta p { margin: 20px 0 28px; color: #d6e0f0; max-width: 34ch; }
+.dugme { display: block; background: var(--turuncu); color: #fff; text-decoration: none; text-align: center; padding: 16px 20px; border-radius: 8px; font-size: 19px; }
+.dugme:hover { background: #ad3f00; }
+.orta .not { font-size: 15px; margin: 14px 0 0; color: #b8c7e0; }
+.surum { font-size: 14px; color: #b8c7e0; }
+.manzara { min-height: 260px; background: url(gorsel/garaj.jpg) center / cover; }
+.telefon { display: none; background: #fff; color: var(--yazi); border-radius: 8px; padding: 16px 18px; }
+.dokunmatik .telefon { display: block; }
+.dokunmatik .orta .dugme, .dokunmatik .orta .not { display: none; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 80px 32px 40px; }
+section + section { margin-top: 88px; }
+h2 { font-size: 32px; margin-bottom: 28px; }
+.gun { display: grid; gap: 56px; }
+.gun article { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; }
+.gun img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.gun h3 { font-size: 23px; margin-bottom: 10px; }
+.gun p { margin: 0; color: var(--soluk); }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
+dt, dd { margin: 0; }
+kbd { background: #fff; border: 1px solid var(--cizgi); border-radius: 5px; padding: 2px 8px; font-size: 14px; }
+.iki p { margin: 0 0 16px; }
+footer { border-top: 1px solid var(--cizgi); color: var(--soluk); font-size: 15px; }
+footer div { max-width: 1120px; margin: 0 auto; padding: 28px 32px 48px; }
+footer p { margin: 0 0 6px; }
+@media (max-width: 860px) {
+  .giris { grid-template-columns: 1fr; min-height: 0; } .manzara { min-height: 240px; order: -1; } .pano { padding: 20px 24px 24px; } .orta { padding: 32px 0; }
+  main { padding: 56px 24px 24px; } .gun article, .iki { grid-template-columns: 1fr; gap: 20px; } .iki { gap: 56px; } section + section { margin-top: 64px; } dl div { grid-template-columns: 120px 1fr; } footer div { padding: 24px; }
+}
+</style>
+</head>
+<body>
+<header class="giris">
+  <div class="pano">
+    <div class="ust"><span class="marka">Sparkus</span><div class="diller"><button type="button" data-dil="tr">Türkçe</button><button type="button" data-dil="en">English</button></div></div>
+    <div class="orta">
+      <h1 data-tr="{oyun}" data-en="{oyun}">3D Yazıcı Dükkânı</h1>
+      <p data-tr="Eski bir garaj, ilk 3D yazıcın ve kapıdan giren müşteriler. Bas, fiyatını koy, sat; kendi dükkânını açacak parayı biriktir." data-en="An old garage, your first 3D printer and customers at the door. Print, set your price, sell, and save up for a shop of your own."></p>
+      <a class="dugme" data-oyna href="demo/" data-tr="Demoyu tarayıcıda oyna" data-en="Play the demo in your browser">Demoyu tarayıcıda oyna</a>
+      <p class="not" data-tr="Ücretsiz. Kurulum yok. Bilgisayar, klavye ve fare gerekir." data-en="Free, nothing to install. Needs a computer with a keyboard and mouse."></p>
+      <div class="telefon" data-tr="Demo telefonda ve tablette oynanmıyor. Klavyesi ve faresi olan bir bilgisayardan bu sayfayı aç." data-en="The demo doesn't run on phones or tablets. Open this page on a computer with a keyboard and mouse."></div>
+    </div>
+    <span class="surum" data-tr="Demo v0.8, oyun geliştiriliyor" data-en="Demo v0.8, game in development"></span>
+  </div>
+  <div class="manzara" role="img" aria-label="Garaj"></div>
+</header>
+<main>
+  <section>
+    <h2 data-tr="Garajda bir gün" data-en="A day in the garage"></h2>
+    <div class="gun">
+      <article><img src="gorsel/baski.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Tezgâhtaki 3D yazıcı ve seçilecek baskılar" data-alt-en="The 3D printer on the workbench and the prints to choose from"><div><h3 data-tr="Ne basacağını seç" data-en="Choose what to print"></h3><p data-tr="Filamenti tak, tasarımı seç, baskıyı başlat. Her ürünün filamenti, süresi ve satış fiyatı farklı." data-en="Load the filament, pick a design, start the print. Every item takes its own time and filament, and sells for its own price."></p></div></article>
+      <article><img src="gorsel/raf.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Raftaki ürünler ve garajın içi" data-alt-en="Printed items on the shelf in the garage"><div><h3 data-tr="Rafı diz, fiyatı yaz" data-en="Stock the shelf, set the price"></h3><p data-tr="Biten ürünleri rafa yerleştir ve etiketini sen belirle. Pahalı gelirse müşteri eli boş döner." data-en="Put finished prints on the shelf and write the price tags yourself. Ask too much and customers walk out empty-handed."></p></div></article>
+      <article><img src="gorsel/kasa.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Kasada bekleyen müşteri" data-alt-en="A customer waiting at the till"><div><h3 data-tr="Kasaya geç" data-en="Work the till"></h3><p data-tr="Ürünleri okut, parayı al, üstünü ver. Yeterince birikince garajdan taşınma zamanı: demo orada biter." data-en="Scan the items, take the money, give change. Once you've saved enough it's time to move out, and that's where the demo ends."></p></div></article>
+    </div>
+  </section>
+  <section class="iki">
+    <div>
+      <h2 data-tr="Kontroller" data-en="Controls"></h2>
+      <dl>
+        <div><dt><kbd>W A S D</kbd></dt><dd data-tr="Yürü" data-en="Walk"></dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd data-tr="Koş" data-en="Run"></dd></div>
+        <div><dt><kbd data-tr="Fare" data-en="Mouse"></kbd></dt><dd data-tr="Etrafa bak" data-en="Look around"></dd></div>
+        <div><dt><kbd>E</kbd></dt><dd data-tr="Yap, koy, al (sol tık da olur)" data-en="Use, place, pick up (or left click)"></dd></div>
+        <div><dt><kbd>F</kbd></dt><dd data-tr="Fiyat, bakım" data-en="Price, maintenance"></dd></div>
+        <div><dt><kbd>Q</kbd></dt><dd data-tr="Raftan ürün, yazıcıdan filament al (sağ tık da olur)" data-en="Take an item off the shelf or filament out of the printer (or right click)"></dd></div>
+        <div><dt><kbd>G</kbd></dt><dd data-tr="Elindekini yere bırak" data-en="Drop what you're holding"></dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd data-tr="Duraklat, geri çık" data-en="Pause, go back"></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 data-tr="Bilmen gerekenler" data-en="Good to know"></h2>
+      <p data-tr="Oyun hâlâ geliştiriliyor. Adı, görüntüsü ve kuralları değişebilir; bu demo garaj bölümünü içeriyor." data-en="The game is still being made. Its name, look and rules may change. This demo covers the garage chapter."></p>
+      <p data-tr="İlerlemen yalnızca bu tarayıcıda saklanır. Site verilerini silersen ya da başka bir tarayıcı kullanırsan baştan başlarsın." data-en="Your progress is kept only in this browser. Clear the site data or switch browsers and you start over."></p>
+      <p data-tr="Takılırsa Ayarlar, Grafik bölümünden düzeyi düşür." data-en="If it stutters, lower the level under Settings, Graphics."></p>
+    </div>
+  </section>
+</main>
+<footer><div>
+  <p data-tr="© 2026 Sparkus. Oyunun tüm hakları saklıdır." data-en="© 2026 Sparkus. All rights to the game reserved."></p>
+  <p data-tr="Sesler: Joseph Sardin (BigSoundBank.com) ve Kenney (kenney.nl), CC0. Teşekkürler!" data-en="Sounds: Joseph Sardin (BigSoundBank.com) and Kenney (kenney.nl), CC0. Thank you!"></p>
+  <p data-tr="Yazı tipi: Inter, SIL Open Font License 1.1." data-en="Typeface: Inter, SIL Open Font License 1.1."></p>
+</div></footer>
+<script src="ortak.js"></script>
+<script>document.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilYaz(b.dataset.dil)); dilYaz(dil);</script>
+</body>
+</html>

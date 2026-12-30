@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo</title>
+<link rel="icon" href="../gorsel/simge.png">
+<style>
+@font-face { font-family: Inter; src: url(../yazi/Inter-SemiBold.ttf); font-weight: 600; font-display: swap; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #12305e; color: #fff; font: 600 17px/1.5 Inter, system-ui, sans-serif; }
+#sahne { position: fixed; inset: 0; } canvas { width: 100%; height: 100%; display: block; outline: 0; }
+#bekle { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; background: #12305e; }
+#bekle h1 { font-size: 40px; line-height: 1.15; margin: 0; } #bekle p { margin: 0; color: #d6e0f0; max-width: 46ch; }
+#cubuk { width: min(360px, 80vw); height: 12px; background: #0b2145; border-radius: 6px; overflow: hidden; } #dolu { height: 100%; width: 0; background: #e8651a; }
+a { color: #ffc9a1; } .dokunmatik #cubuk, [hidden] { display: none !important; }
+#tam { position: fixed; right: 12px; bottom: 12px; width: 40px; height: 40px; border: 0; border-radius: 8px; background: rgba(18, 48, 94, .75); cursor: pointer; padding: 9px; } #tam:hover { background: #1f4f9e; } #tam:focus-visible, a:focus-visible { outline: 3px solid #ffb27a; }
+:fullscreen #tam { display: none; }
+</style>
+</head>
+<body data-baslik="demo">
+<div id="sahne"><canvas id="oyun" tabindex="-1"></canvas></div>
+<button id="tam" type="button" hidden><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.5"><path d="M2 8V2h6M14 2h6v6M20 14v6h-6M8 20H2v-6"/></svg></button>
+<div id="bekle"><h1 data-tr="{oyun}" data-en="{oyun}"></h1><div id="cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="dolu"></div></div><p id="durum" aria-live="polite"></p><a id="geri" href="../" data-tr="Tanıtım sayfasına dön" data-en="Back to the main page"></a></div>
+<script src="../ortak.js"></script>
+<script>
+dilYaz(dil);
+const el = i => document.getElementById(i), tr = (a, b) => dil === 'tr' ? a : b, durum = t => { el('durum').textContent = t; };
+const tuval = el('oyun'), tam = el('tam');
+tam.title = tr('Tam ekran', 'Full screen'); tam.setAttribute('aria-label', tam.title);
+tuval.addEventListener('contextmenu', e => e.preventDefault()); // sağ tık oyunda kullanılır
+// Tam ekranda Esc oyuna gitsin (destekleyen tarayıcılarda); çıkmak için Esc basılı tutulur ya da F11
+tam.onclick = async () => { try { await document.documentElement.requestFullscreen(); if (navigator.keyboard && navigator.keyboard.lock) await navigator.keyboard.lock(['Escape']); } catch (e) { } tuval.focus(); };
+function hata(t) { el('bekle').hidden = false; el('cubuk').hidden = true; tam.hidden = true; durum(t); }
+
+// Oyun güncellenince tarayıcının sakladığı eski sayfa artık olmayan dosyaları ister: sayfa bir kez tazelenir.
+async function tazele(t) { let ilk = false; try { ilk = !sessionStorage.getItem('tazelendi'); sessionStorage.setItem('tazelendi', '1'); } catch (e) { } if (!ilk) return hata(t); try { await fetch(location.href, { cache: 'reload' }); } catch (e) { } location.reload(); }
+
+function basla() {
+  if (dokunmatik) return hata(tr('Demo telefonda ve tablette oynanmıyor. Klavyesi ve faresi olan bir bilgisayardan aç.', "The demo doesn't run on phones or tablets. Open it on a computer with a keyboard and mouse."));
+  if (!document.createElement('canvas').getContext('webgl2')) return hata(tr('Tarayıcın WebGL 2 desteklemiyor. Chrome, Edge ya da Firefox\'un güncel sürümünü dene; donanım hızlandırması açık olmalı.', 'Your browser has no WebGL 2. Try a current version of Chrome, Edge or Firefox with hardware acceleration on.'));
+  durum(tr('Oyun indiriliyor. İlk açılış biraz sürer.', 'Downloading the game. The first start takes a little while.'));
+  const s = document.createElement('script'); s.src = 'oyun/96a223c26fb39b3a6670bc7db1b39d1a.loader.js';
+  s.onerror = () => tazele(tr('Oyun indirilemedi. Bağlantını kontrol edip sayfayı yenile.', "Couldn't download the game. Check your connection and reload the page."));
+  s.onload = () => createUnityInstance(tuval, {
+    dataUrl: 'oyun/b6f5467bf0162cbb8efa66c0b762d217.data.unityweb', frameworkUrl: 'oyun/39474669664ae84657822a7bd3de159a.framework.js.unityweb', codeUrl: 'oyun/8ec7739f51ae286d97eff88c8bebfa2a.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', autoSyncPersistentDataPath: true, companyName: 'Sparkus', productName: '3D Yazici Dukkani Demo', productVersion: '0.8',
+    // çok büyük ekranlarda çizim en çok yaklaşık 2,5 milyon noktayla yapılır
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, Math.sqrt(2.5e6 / (innerWidth * innerHeight))),
+    showBanner: (m, t) => { (t === 'error' ? console.error : console.warn)(m); if (t === 'error') hata(tr('Oyun durdu. Sayfayı yenile; son kaydın duruyor.', 'The game stopped. Reload the page; your last save is still there.')); }
+  }, p => {
+    const y = Math.round(p * 100); el('dolu').style.width = y + '%'; el('cubuk').setAttribute('aria-valuenow', y); if (p >= .9) durum(tr('Garaj hazırlanıyor.', 'Getting the garage ready.'));
+  }).then(o => { window.oyun = o; el('bekle').hidden = true; tam.hidden = false; tuval.focus(); try { sessionStorage.removeItem('tazelendi'); } catch (e) { } }).catch(e => { console.error(e); tazele(tr('Oyun açılamadı. Sayfayı yenile ya da başka bir tarayıcı dene.', "The game couldn't start. Reload the page or try another browser.")); });
+  document.body.appendChild(s);
+}
+basla();
+</script>
+</body>
+</html>
