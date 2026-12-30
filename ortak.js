@@ -1,5 +1,7 @@
 // Oyunun adı yalnızca burada yazar; değişince iki sayfada da değişir.
 const OYUN = { tr: '3D Yazıcı Dükkânı', en: '3D Print Shop' };
+// Yatırımcıların yazacağı adres; boşken sayfada görünmez.
+const ILETISIM = '';
 
 const adres = new URLSearchParams(location.search).get('lang');
 let dil = adres === 'tr' || adres === 'en' ? adres : null;

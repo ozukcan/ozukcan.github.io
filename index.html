@@ -31,7 +31,7 @@ h1 { font-size: clamp(38px, 4.2vw, 60px); letter-spacing: -.01em; }
 .dugme:hover { background: #ad3f00; }
 .orta .not { font-size: 15px; margin: 14px 0 0; color: #b8c7e0; }
 .surum { font-size: 14px; color: #b8c7e0; }
-.manzara { min-height: 260px; background: url(gorsel/garaj.jpg) center / cover; }
+.manzara { min-height: 260px; background: url(gorsel/dukkan-1.jpg) center / cover; }
 .telefon { display: none; background: #fff; color: var(--yazi); border-radius: 8px; padding: 16px 18px; }
 .dokunmatik .telefon { display: block; }
 .dokunmatik .orta .dugme, .dokunmatik .orta .not { display: none; }
@@ -46,7 +46,7 @@ h2 { font-size: 32px; margin-bottom: 28px; }
 .gun p { margin: 0; color: var(--soluk); }
 .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 dl { margin: 0; }
-dl div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
+dl:not(.rakamlar) div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
 dt, dd { margin: 0; }
 kbd { background: #fff; border: 1px solid var(--cizgi); border-radius: 5px; padding: 2px 8px; font-size: 14px; }
 .iki p { margin: 0 0 16px; }
@@ -57,6 +57,19 @@ footer p { margin: 0 0 6px; }
   .giris { grid-template-columns: 1fr; min-height: 0; } .manzara { min-height: 240px; order: -1; } .pano { padding: 20px 24px 24px; } .orta { padding: 32px 0; }
   main { padding: 56px 24px 24px; } .gun article, .iki { grid-template-columns: 1fr; gap: 20px; } .iki { gap: 56px; } section + section { margin-top: 64px; } dl div { grid-template-columns: 120px 1fr; } footer div { padding: 24px; }
 }
+.orta .ikinci { display: inline-block; margin-top: 18px; color: #d6e0f0; font-size: 16px; }
+.giris-yazi { color: var(--soluk); max-width: 64ch; margin: -14px 0 28px; }
+.rakamlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin: 0; }
+.rakamlar div { display: block; border: 0; border-top: 2px solid var(--lacivert); padding: 14px 0 0; }
+.rakamlar dt { font: 600 40px/1.1 Inter, system-ui, sans-serif; } .rakamlar dd { color: var(--soluk); margin-top: 6px; }
+.kaydir { overflow-x: auto; } table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th { text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 15px; color: var(--soluk); } th, td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+.sayi { font-variant-numeric: tabular-nums; white-space: nowrap; } .dipnot { font-size: 15px; color: var(--soluk); margin: 16px 0 0; max-width: 76ch; }
+.uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; } .uc h3 { font-size: 21px; margin-bottom: 12px; } .uc ul { margin: 0; padding-left: 20px; } .uc li { margin-bottom: 8px; }
+.serit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; } .serit figure { margin: 0; } .serit img { width: 100%; height: auto; display: block; border-radius: 6px; } .serit figcaption { margin-top: 10px; color: var(--soluk); font-size: 16px; }
+.cagri { background: var(--lacivert); color: #fff; border-radius: 8px; padding: 44px 48px; } .cagri p { color: #d6e0f0; max-width: 60ch; margin: 0 0 24px; } .cagri h2 { margin-bottom: 14px; } .cagri .dugme { display: inline-block; } .cagri a.posta { color: #fff; margin-left: 24px; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { .rakamlar, .uc, .serit { grid-template-columns: 1fr; } .cagri { padding: 32px 24px; } .cagri a.posta { display: block; margin: 20px 0 0; } }
 </style>
 </head>
 <body>
@@ -65,28 +78,22 @@ footer p { margin: 0 0 6px; }
     <div class="ust"><span class="marka">Sparkus</span><div class="diller"><button type="button" data-dil="tr">Türkçe</button><button type="button" data-dil="en">English</button></div></div>
     <div class="orta">
       <h1 data-tr="{oyun}" data-en="{oyun}">3D Yazıcı Dükkânı</h1>
-      <p data-tr="Eski bir garaj, ilk 3D yazıcın ve kapıdan giren müşteriler. Bas, fiyatını koy, sat; kendi dükkânını açacak parayı biriktir." data-en="An old garage, your first 3D printer and customers at the door. Print, set your price, sell, and save up for a shop of your own."></p>
+      <p data-tr="Tek yazıcıyla garajda başlayan, kendi dükkânına uzanan birinci şahıs bir işletme oyunu. Bas, temizle, fiyatını koy, sat." data-en="A first-person shop simulator that starts with one 3D printer in a garage and grows into a shop of your own. Print it, clean it, price it, sell it.">Tek yazıcıyla garajda başlayan, kendi dükkânına uzanan birinci şahıs bir işletme oyunu. Bas, temizle, fiyatını koy, sat.</p>
       <a class="dugme" data-oyna href="demo/" data-tr="Demoyu tarayıcıda oyna" data-en="Play the demo in your browser">Demoyu tarayıcıda oyna</a>
       <p class="not" data-tr="Ücretsiz. Kurulum yok. Bilgisayar, klavye ve fare gerekir." data-en="Free, nothing to install. Needs a computer with a keyboard and mouse."></p>
       <div class="telefon" data-tr="Demo telefonda ve tablette oynanmıyor. Klavyesi ve faresi olan bir bilgisayardan bu sayfayı aç." data-en="The demo doesn't run on phones or tablets. Open this page on a computer with a keyboard and mouse."></div>
     </div>
     <span class="surum" data-tr="Demo v0.8, oyun geliştiriliyor" data-en="Demo v0.8, game in development"></span>
   </div>
-  <div class="manzara" role="img" aria-label="Garaj"></div>
+  <div class="manzara" role="img" aria-label="3D"></div>
 </header>
 <main>
-  <section>
-    <h2 data-tr="Garajda bir gün" data-en="A day in the garage"></h2>
-    <div class="gun">
-      <article><img src="gorsel/baski.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Tezgâhtaki 3D yazıcı ve seçilecek baskılar" data-alt-en="The 3D printer on the workbench and the prints to choose from"><div><h3 data-tr="Ne basacağını seç" data-en="Choose what to print"></h3><p data-tr="Filamenti tak, tasarımı seç, baskıyı başlat. Her ürünün filamenti, süresi ve satış fiyatı farklı." data-en="Load the filament, pick a design, start the print. Every item takes its own time and filament, and sells for its own price."></p></div></article>
-      <article><img src="gorsel/raf.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Raftaki ürünler ve garajın içi" data-alt-en="Printed items on the shelf in the garage"><div><h3 data-tr="Rafı diz, fiyatı yaz" data-en="Stock the shelf, set the price"></h3><p data-tr="Biten ürünleri rafa yerleştir ve etiketini sen belirle. Pahalı gelirse müşteri eli boş döner." data-en="Put finished prints on the shelf and write the price tags yourself. Ask too much and customers walk out empty-handed."></p></div></article>
-      <article><img src="gorsel/kasa.jpg" width="1280" height="720" loading="lazy" alt="" data-alt-tr="Kasada bekleyen müşteri" data-alt-en="A customer waiting at the till"><div><h3 data-tr="Kasaya geç" data-en="Work the till"></h3><p data-tr="Ürünleri okut, parayı al, üstünü ver. Yeterince birikince garajdan taşınma zamanı: demo orada biter." data-en="Scan the items, take the money, give change. Once you've saved enough it's time to move out, and that's where the demo ends."></p></div></article>
-    </div>
-  </section>
-  <section class="iki">
-    <div>
-      <h2 data-tr="Kontroller" data-en="Controls"></h2>
-      <dl>
+<section><h2 data-tr="Oyunda ne yapıyorsun?" data-en="What you do in the game">Oyunda ne yapıyorsun?</h2><div class="gun"><article><img src="gorsel/dukkan-2.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Çalışan 3D yazıcılar" data-alt-en="3D printers at work"><div><h3 data-tr="Baskıyı üret" data-en="Make the print">Baskıyı üret</h3><p data-tr="Filamenti tak, tasarımı ve rengi seç, yazıcıyı çalıştır. Malzemenin fiyatı ve dayanıklılığı farklı; bakımı yapılmayan yazıcı baskıyı bozar." data-en="Load filament, pick a design and a colour, run the printer. Materials differ in price and strength, and a neglected printer ruins prints.">Filamenti tak, tasarımı ve rengi seç, yazıcıyı çalıştır. Malzemenin fiyatı ve dayanıklılığı farklı; bakımı yapılmayan yazıcı baskıyı bozar.</p></div></article><article><img src="gorsel/dukkan-4.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Baskının desteklerini temizleme" data-alt-en="Cleaning supports off a print"><div><h3 data-tr="Elinle bitir" data-en="Finish it by hand">Elinle bitir</h3><p data-tr="Baskı yazıcıdan hazır çıkmıyor. Destekleri sök, yüzeyi zımparala. Acele edersen parça kırılır." data-en="Prints don't come off the machine ready to sell. Snap off the supports and sand the surface. Rush it and the part breaks.">Baskı yazıcıdan hazır çıkmıyor. Destekleri sök, yüzeyi zımparala. Acele edersen parça kırılır.</p></div></article><article><img src="gorsel/dukkan-3.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Kasada müşteri" data-alt-en="A customer at the till"><div><h3 data-tr="Sat ve büyü" data-en="Sell and grow">Sat ve büyü</h3><p data-tr="Fiyatı kendin koy, kasaya geç, siparişleri paketle. Kazandığınla yeni yazıcı, yeni tasarım, arka oda ve çalışan al." data-en="Set your prices, work the till, pack orders. Spend what you earn on printers, designs, a back room and staff.">Fiyatı kendin koy, kasaya geç, siparişleri paketle. Kazandığınla yeni yazıcı, yeni tasarım, arka oda ve çalışan al.</p></div></article></div><div class="serit"><figure><img src="gorsel/dukkan-5.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Şirket siparişini paketleme" data-alt-en="Packing a company order"><figcaption data-tr="Şirket siparişini paketleme" data-en="Packing a company order">Şirket siparişini paketleme</figcaption></figure><figure><img src="gorsel/dukkan-6.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Dükkânı geliştirme ekranı" data-alt-en="The shop upgrade screen"><figcaption data-tr="Dükkânı geliştirme ekranı" data-en="The shop upgrade screen">Dükkânı geliştirme ekranı</figcaption></figure><figure><img src="gorsel/dukkan-7.jpg" width="1920" height="1080" loading="lazy" alt="" data-alt-tr="Dükkânın sokağı" data-alt-en="The street outside the shop"><figcaption data-tr="Dükkânın sokağı" data-en="The street outside the shop">Dükkânın sokağı</figcaption></figure></div></section>
+<section><h2 data-tr="Bugün oynanabilen" data-en="Playable today">Bugün oynanabilen</h2><p class="giris-yazi" data-tr="Oyun garajdan dükkâna kadar oynanıyor. Aşağıdakilerin hepsi şu anki sürümde var. Tarayıcıdaki demo, garaj bölümünü içeriyor." data-en="The game runs from the garage through to the shop. Everything below is in the current build. The browser demo covers the garage chapter.">Oyun garajdan dükkâna kadar oynanıyor. Aşağıdakilerin hepsi şu anki sürümde var. Tarayıcıdaki demo, garaj bölümünü içeriyor.</p><dl class="rakamlar"><div><dt>36</dt><dd data-tr="basılabilen tasarım, 10 tanesi özel siparişler için" data-en="printable designs, 10 of them for custom orders">basılabilen tasarım, 10 tanesi özel siparişler için</dd></div><div><dt>4</dt><dd data-tr="yazıcı" data-en="printers to buy and run">yazıcı</dd></div><div><dt>3</dt><dd data-tr="filament türü: PETG, PLA, ABS" data-en="filament types: PETG, PLA, ABS">filament türü: PETG, PLA, ABS</dd></div><div><dt>25</dt><dd data-tr="farklı insan modeli" data-en="different character models">farklı insan modeli</dd></div><div><dt>29</dt><dd data-tr="başarım" data-en="achievements">başarım</dd></div><div><dt>2</dt><dd data-tr="dil: Türkçe ve İngilizce" data-en="languages: English and Turkish">dil: Türkçe ve İngilizce</dd></div></dl></section>
+<section><h2 data-tr="Bu türün alıcısı var" data-en="There is an audience for this">Bu türün alıcısı var</h2><p class="giris-yazi" data-tr="Dükkân simülasyonları Steam'de küçük ekiplerin büyük satışlara ulaştığı bir tür. Birkaç örnek:" data-en="Shop simulators are a genre where small teams have reached large audiences on Steam. Some examples:">Dükkân simülasyonları Steam'de küçük ekiplerin büyük satışlara ulaştığı bir tür. Birkaç örnek:</p><div class="kaydir"><table><thead><tr><th data-tr="Oyun" data-en="Game">Oyun</th><th data-tr="Konu" data-en="Theme">Konu</th><th data-tr="Fiyat" data-en="Price">Fiyat</th><th data-tr="Ulaştığı sayı" data-en="Reach">Ulaştığı sayı</th><th data-tr="Kaynak" data-en="Source">Kaynak</th></tr></thead><tbody><tr><td>Supermarket Simulator</td><td data-tr="Market" data-en="Supermarket">Market</td><td class="sayi">$19.99</td><td class=sayi data-tr="3,4 milyondan fazla satış*" data-en="Over 3.4M copies*">3,4 milyondan fazla satış*</td><td><a href="https://appmagic.rocks/blog/steam-simulation-games-2026" rel="noopener">AppMagic</a></td></tr><tr><td>TCG Card Shop Simulator</td><td data-tr="Kart dükkânı, tek geliştirici" data-en="Card shop, solo developer">Kart dükkânı, tek geliştirici</td><td class="sayi">–</td><td class=sayi data-tr="4 milyon oyuncu" data-en="4M players">4 milyon oyuncu</td><td><a href="https://www.gamesradar.com/games/simulation/tcg-card-shop-simulator-finally-hits-1-0-on-steam-after-4-million-players-96-percent-positive-reviews-and-2-years-in-early-access/" rel="noopener">GamesRadar</a></td></tr><tr><td>Retro Rewind</td><td data-tr="Video kaset dükkânı, iki geliştirici" data-en="Video store, two developers">Video kaset dükkânı, iki geliştirici</td><td class="sayi">$19.90</td><td class=sayi data-tr="452 binden fazla satış*" data-en="Over 452K copies*">452 binden fazla satış*</td><td><a href="https://appmagic.rocks/blog/steam-simulation-games-2026" rel="noopener">AppMagic</a></td></tr></tbody></table></div><p class="dipnot" data-tr="* AppMagic'in Temmuz 2026 tahminleri. Bunlar türün en başarılı örnekleri; çoğu oyun bu sayılara ulaşmıyor." data-en="* AppMagic estimates, July 2026. These are the genre's biggest hits; most games do not reach these numbers.">* AppMagic'in Temmuz 2026 tahminleri. Bunlar türün en başarılı örnekleri; çoğu oyun bu sayılara ulaşmıyor.</p><div class="iki" style="margin-top:56px"><div><h3 style="font-size:23px;margin-bottom:10px" data-tr="Konu da büyüyor" data-en="The hobby is growing too">Konu da büyüyor</h3><p data-tr="2.500 doların altındaki 3D yazıcıların sevkiyatı 2026'nın ikinci çeyreğinde bir önceki yıla göre %23 arttı." data-en="Shipments of 3D printers under $2,500 rose 23% year over year in the second quarter of 2026.">2.500 doların altındaki 3D yazıcıların sevkiyatı 2026'nın ikinci çeyreğinde bir önceki yıla göre %23 arttı.</p><a href="https://makers101.com/3d-printer-market-q2-2026/" rel="noopener">CONTEXT, Makers101</a></div><div><h3 style="font-size:23px;margin-bottom:10px" data-tr="Bizi ayıran" data-en="What sets it apart">Bizi ayıran</h3><p data-tr="3D baskı konusunda başka oyunlar da var. Biz üretimin el işine odaklanıyoruz: oyuncu ürünü hazır almıyor, basıyor, temizliyor, zımparalıyor ve kendi garajından dükkâna taşınıyor." data-en="There are other games about 3D printing. We focus on the handwork: you don't buy stock, you print it, clean it, sand it, and move from your own garage into a shop.">3D baskı konusunda başka oyunlar da var. Biz üretimin el işine odaklanıyoruz: oyuncu ürünü hazır almıyor, basıyor, temizliyor, zımparalıyor ve kendi garajından dükkâna taşınıyor.</p></div></div></section>
+<section><h2 data-tr="Yol haritası" data-en="Roadmap">Yol haritası</h2><div class="uc"><div><h3 data-tr="Tamamlanan" data-en="Done">Tamamlanan</h3><ul><li data-tr="Garaj bölümü ve dükkâna geçiş" data-en="Garage chapter and the move to the shop">Garaj bölümü ve dükkâna geçiş</li><li data-tr="Siparişler, çalışanlar ve dükkânı büyütme" data-en="Orders, staff and shop upgrades">Siparişler, çalışanlar ve dükkânı büyütme</li><li data-tr="Öğretici, kayıtlar, ayarlar, iki dil" data-en="Tutorial, saves, settings, two languages">Öğretici, kayıtlar, ayarlar, iki dil</li></ul></div><div><h3 data-tr="Sıradaki" data-en="Next">Sıradaki</h3><ul><li data-tr="Oyunun kalıcı adı" data-en="The final name">Oyunun kalıcı adı</li><li data-tr="Oyuncu denemeleriyle denge ve cila" data-en="Balance and polish from player testing">Oyuncu denemeleriyle denge ve cila</li><li data-tr="Steam sayfası ve Steam demosu" data-en="Steam page and Steam demo">Steam sayfası ve Steam demosu</li></ul></div><div><h3 data-tr="Üzerinde düşünülen" data-en="Under consideration">Üzerinde düşünülen</h3><ul><li data-tr="İkinci şube ve büyük sözleşmeler" data-en="A second branch and larger contracts">İkinci şube ve büyük sözleşmeler</li><li data-tr="Yazıcı çiftliği ve reçineli yazıcı" data-en="A print farm and resin printing">Yazıcı çiftliği ve reçineli yazıcı</li><li data-tr="Boyama atölyesi" data-en="A painting workshop">Boyama atölyesi</li></ul></div></div></section>
+<section class="cagri"><h2 data-tr="En iyi tanıtım, oynamak" data-en="The best pitch is playing it">En iyi tanıtım, oynamak</h2><p data-tr="Demo tarayıcıda açılıyor, kurulum istemiyor. Bilgisayar, klavye ve fare gerekir. İlerlemen o tarayıcıda saklanır." data-en="The demo opens in your browser with nothing to install. You need a computer with a keyboard and mouse. Progress is saved in that browser.">Demo tarayıcıda açılıyor, kurulum istemiyor. Bilgisayar, klavye ve fare gerekir. İlerlemen o tarayıcıda saklanır.</p><a class="dugme" data-oyna href="demo/" data-tr="Demoyu oyna" data-en="Play the demo">Demoyu oyna</a><a class="posta" id="iletisim" hidden></a></section>
+<section><h2 data-tr="Demonun kontrolleri" data-en="Demo controls">Demonun kontrolleri</h2><dl>
         <div><dt><kbd>W A S D</kbd></dt><dd data-tr="Yürü" data-en="Walk"></dd></div>
         <div><dt><kbd>Shift</kbd></dt><dd data-tr="Koş" data-en="Run"></dd></div>
         <div><dt><kbd data-tr="Fare" data-en="Mouse"></kbd></dt><dd data-tr="Etrafa bak" data-en="Look around"></dd></div>
@@ -95,15 +102,7 @@ footer p { margin: 0 0 6px; }
         <div><dt><kbd>Q</kbd></dt><dd data-tr="Raftan ürün, yazıcıdan filament al (sağ tık da olur)" data-en="Take an item off the shelf or filament out of the printer (or right click)"></dd></div>
         <div><dt><kbd>G</kbd></dt><dd data-tr="Elindekini yere bırak" data-en="Drop what you're holding"></dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd data-tr="Duraklat, geri çık" data-en="Pause, go back"></dd></div>
-      </dl>
-    </div>
-    <div>
-      <h2 data-tr="Bilmen gerekenler" data-en="Good to know"></h2>
-      <p data-tr="Oyun hâlâ geliştiriliyor. Adı, görüntüsü ve kuralları değişebilir; bu demo garaj bölümünü içeriyor." data-en="The game is still being made. Its name, look and rules may change. This demo covers the garage chapter."></p>
-      <p data-tr="İlerlemen yalnızca bu tarayıcıda saklanır. Site verilerini silersen ya da başka bir tarayıcı kullanırsan baştan başlarsın." data-en="Your progress is kept only in this browser. Clear the site data or switch browsers and you start over."></p>
-      <p data-tr="Takılırsa Ayarlar, Grafik bölümünden düzeyi düşür." data-en="If it stutters, lower the level under Settings, Graphics."></p>
-    </div>
-  </section>
+      </dl></section>
 </main>
 <footer><div>
   <p data-tr="© 2026 Sparkus. Oyunun tüm hakları saklıdır." data-en="© 2026 Sparkus. All rights to the game reserved."></p>
@@ -111,6 +110,7 @@ footer p { margin: 0 0 6px; }
   <p data-tr="Yazı tipi: Inter, SIL Open Font License 1.1." data-en="Typeface: Inter, SIL Open Font License 1.1."></p>
 </div></footer>
 <script src="ortak.js"></script>
-<script>document.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilYaz(b.dataset.dil)); dilYaz(dil);</script>
+<script>document.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilYaz(b.dataset.dil)); dilYaz(dil);
+if (ILETISIM) { const a = document.getElementById('iletisim'); a.href = 'mailto:' + ILETISIM; a.textContent = ILETISIM; a.hidden = false; }</script>
 </body>
 </html>
